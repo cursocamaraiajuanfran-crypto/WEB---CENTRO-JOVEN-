@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Información Juvenil - Numancia de la Sagra</title>
+    <!-- FontAwesome para iconos modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0062ff;
+            --primary-dark: #004bfa;
+            --primary-light: #e6f0ff;
+            --secondary: #00f2fe;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAV BAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 10rem 2rem 6rem 2rem;
+            background: radial-gradient(circle at 90% 10%, var(--primary-light) 0%, transparent 40%),
+                        radial-gradient(circle at 10% 90%, rgba(0, 242, 254, 0.1) 0%, transparent 40%);
+            text-align: center;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 2.2rem;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0, 98, 255, 0.25);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 98, 255, 0.35);
+        }
+
+        /* --- SECTION STRUCTURE --- */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* --- NOTICIAS (GRID) --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .news-img-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #e6f0ff, #cce2ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 3rem;
+        }
+
+        .news-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .news-date {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        .news-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* --- ACTIVIDADES (TABS o CARDS) --- */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .activity-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            border: 2px solid transparent;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .activity-card:hover {
+            border-color: var(--primary);
+            background: linear-gradient(to bottom, #white, var(--primary-light));
+        }
+
+        .activity-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .activity-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .activity-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #f1f5f9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        /* --- CONTACTO --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            background: white;
+            padding: 3.5rem;
+            border-radius: calc(var(--border-radius) * 1.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .info-item i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            width: 30px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            background: white;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+                text-align: center;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .contact-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <header>
+        <div class="nav-container">
+            <a href="#inicio" class="logo"><i class="fa-solid fa-bolt"></i> Numancia<span>Joven</span></a>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="#noticias" class="nav-link">Noticias</a></li>
+                <li><a href="#actividades" class="nav-link">Actividades</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO / INICIO -->
+    <section id="inicio" class="hero">
+        <span class="hero-badge">¡Tu espacio, tus ideas! ⚡</span>
+        <h1>El punto de encuentro para los jóvenes de <span>Numancia de la Sagra</span></h1>
+        <p>¿Buscas cursos, salas de estudio, actividades brutales o asesoramiento para dar el salto al mundo laboral? Estás en el lugar indicado.</p>
+        <a href="#actividades" class="btn">Ver qué hacemos <i class="fa-solid fa-arrow-right"></i></a>
+    </section>
+
+    <!-- NOTICIAS -->
+    <section id="noticias">
+        <div class="section-header">
+            <h2>Últimas Novedades</h2>
+            <p>Entérate antes que nadie de todo lo que pasa en el municipio para los jóvenes.</p>
+        </div>
+        
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-img-placeholder">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <div class="news-content">
+                    <span class="news-date">Julio 2026</span>
+                    <h3 class="news-title">Torneo de E-Sports de Verano</h3>
+                    <p class="news-desc">Inscríbete ya al mayor torneo gaming de la comarca. Premios en metálico y zonas de juego libre.</p>
+                    <a href="#contacto" class="nav-link" style="font-weight:700;">Apuntarme →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-img-placeholder">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="news-content">
+                    <span class="news-date">Junio 2026</span>
+                    <h3 class="news-title">Becas y Ayudas para Estudios</h3>
+                    <p class="news-desc">Abierto el plazo de asesoramiento personalizado para solicitar las becas de bachillerato y universidad.</p>
+                    <a href="#contacto" class="nav-link" style="font-weight:700;">Saber más →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-img-placeholder">
+                    <i class="fa-solid fa-music"></i>
+                </div>
+                <div class="news-content">
+                    <span class="news-date">Junio 2026</span>
+                    <h3 class="news-title">Locales de Ensayo Disponibles</h3>
+                    <p class="news-desc">Si tienes un grupo o eres solista, reserva gratis los nuevos espacios insonorizados del centro.</p>
+                    <a href="#contacto" class="nav-link" style="font-weight:700;">Reservar →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVIDADES Y TALLERES -->
+    <section id="actividades">
+        <div class="section-header">
+            <h2>Actividades & Talleres</h2>
+            <p>Aprende, disfruta y conoce gente nueva con nuestros programas totalmente gratuitos.</p>
+        </div>
+
+        <div class="activities-grid">
+            <div class="activity-card">
+                <div class="activity-icon"><i class="fa-solid fa-code"></i></div>
+                <h3>Taller de Programación e IA</h3>
+                <p>Crea tus propias páginas web, apps y automatizaciones usando las herramientas de Inteligencia Artificial más punteras.</p>
+                <div class="activity-tags">
+                    <span class="tag">🤖 Tecnología</span>
+                    <span class="tag">Viernes</span>
+                </div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-icon"><i class="fa-solid fa-paint-brush"></i></div>
+                <h3>Arte Urbano y Grafiti</h3>
+                <p>Aprende técnicas de composición, color y spray de la mano de artistas reconocidos de la zona.</p>
+                <div class="activity-tags">
+                    <span class="tag">🎨 Creatividad</span>
+                    <span class="tag">Sábados</span>
+                </div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <h3>Orientación Laboral & CV</h3>
+                <p>Te ayudamos a diseñar un currículum rompedor y a preparar tus primeras entrevistas de trabajo.</p>
+                <div class="activity-tags">
+                    <span class="tag">💼 Futuro</span>
+                    <span class="tag">Cita Previa</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>¡Escríbenos! 📨</h3>
+                <p>¿Tienes dudas, sugerencias o quieres proponer una actividad? Estamos aquí para escucharte. También puedes pasarte a vernos en persona.</p>
+                
+                <ul class="info-list">
+                    <li class="info-item"><i class="fa-solid fa-location-dot"></i> Casa de la Juventud, Numancia de la Sagra</li>
+                    <li class="info-item"><i class="fa-solid fa-envelope"></i> juventud@numanciadelasagra.es</li>
+                    <li class="info-item"><i class="fa-solid fa-phone"></i> +34 925 XX XX XX</li>
+                </ul>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('¡Mensaje enviado con éxito! Te responderemos muy pronto.');">
+                <div class="form-group">
+                    <label for="name">Tu Nombre</label>
+                    <input type="text" id="name" placeholder="Ej. Álex" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Tu Correo Electrónico</label>
+                    <input type="email" id="email" placeholder="tu@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">¿En qué te podemos ayudar?</label>
+                    <textarea id="message" rows="4" placeholder="Cuéntanos..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Enviar Mensaje <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <a href="#inicio" class="logo" style="color: white;"><i class="fa-solid fa-bolt"></i> Numancia<span>Joven</span></a>
+            <p>© 2026 Ayuntamiento de Numancia de la Sagra. Diseñado con ❤️ para el curso de IA.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Menú móvil funcional
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.querySelector('.nav-menu');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                document.querySelector('.menu-toggle i').classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        // Cambiar link activo al hacer scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
